@@ -1,0 +1,15 @@
+(test
+ (name test_typing)
+ (libraries lambda_tool alcotest qcheck qcheck-alcotest))
+
+(test
+ (name test_theorems)
+ (libraries lambda_tool alcotest qcheck qcheck-alcotest))
+
+(test
+ (name test_claims)
+ (libraries lambda_tool alcotest qcheck qcheck-alcotest))
+
+(test
+ (name test_adversarial)
+ (libraries lambda_tool))

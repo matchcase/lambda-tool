@@ -1,0 +1,16 @@
+// SQL Pipeline Example
+// Demonstrates safe database operations with mandatory error handling
+
+// Tool declarations
+tool query: String -{Read}-> {rows: List {id: Int, name: String}};
+tool insert: {table: String, data: {name: String}} -{Write}-> {inserted_id: Int};
+
+// Main program: query users and count them
+match exec tool query "SELECT id, name FROM users" {
+  Ok(result) =>
+    // result.rows is statically known to have id and name fields
+    let names = map (fn row: {id: Int, name: String} => row.name) result.rows in
+    let count = fold (fn acc: Int => fn x: String => acc + 1) 0 names in
+    count,
+  Err(e) => 0
+}
